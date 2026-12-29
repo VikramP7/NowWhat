@@ -466,10 +466,20 @@ They live in `app/src/test/java/com/example/nowwhat/`. `TextSearch.kt` is pure i
 
 ### Roadmap
 
-- [ ] **Database integrity:** null out an activity's references (logged hours, planned hours, schedule slots) when it's deleted, instead of leaving them pointing at a dead ID; and a unique index on `hour_entries.timestamp`, with a migration that removes any duplicate hours first
+- [ ] **Database integrity:** add a unique index on `hour_entries.timestamp`, with a migration that removes any duplicate hours first.
+- [ ] **Time Zone Tracking:** with each logged hour if it is logged in the non-home timezone then it should be marked with which timezone it was logged in. Roll in with database integrity database migration. This data will be consumed on display 
+- [ ] **Time Zone Tracking:** add home timezone into settings and into database. 
+- [ ] **Time Zone Tracking:** display days with timezone transitions with +/- hours from home timezone that can be clicked on to specify when your timezone change occured and provide the ability to log bonus hours if going to negative time shifts. In positive time shifts those hours should be greyed out. 
+- [ ] **Time Zone Tracking:** eg. leave YOW at 13:00 and fly for 4 hours to get to YYC (-1 hour or one hour behind). Log 12 to 13 in YOW, log 13 to 16:59 in YOW time. Land in YYC and clock shift occurs it is 17:00 YOW time but now 16:00 local YYC time so there is a bonus hour that day. 
+- [ ] **Time Zone Tracking:** eg. leave YYC at 16:30 and fly for 4 hours to get to YOW (+1 hour or one hour ahead). Log 15 to 16 in YYC, log 16 to 19:59 in YYC time. Land in YOW and clock shift occurs it is 20:00 YYC time but now 21:00 local YOW time so there is a lost hour that day (20:00-21:00) that should not be loggable.
+- [ ] **Track Previous or Future days:** Once you reach the end of the scroll top and bottom of main hours view there should be a button to add a day. Day should be seeded with default schedule, but if no schedule then place holders will have to be added.
+- [ ] **Dark Mode:** Add an appearance header in settings that has settings for following system for default or letting user choose dark/light mode all the time. Add show initials there aswell. 
+- [ ] **Add more notifications settings:** Make current notifications toggle "All Notifications" and add toggle for hourly notifications. So you can choose to specifically not have those while still getting note reminder.  
+- [ ] **Bug:** Auto advancing cursor has been added to main screen but not to schedule builder in settings.
 - [ ] **Bug:** settings rows with controls (e.g. Day Starts At, 24-Hour Time) sit taller than the plain rows
 - [ ] Merge-style import (currently replace-only); would need activity-ID-collision handling
 - [ ] Add fade for bellow the activities editor show intials toggle 
+- [ ] Manage deleted activity or create recovery sytem. Null out an activity's references (logged hours, planned hours, schedule slots) when it's deleted, instead of leaving them pointing at a dead ID; 
 
 Placeholder assumptions: the four time bands are fixed 6-hour blocks anchored at the start hour (Morning = start, then +6/+12/+18), and the starter presets are Work, Sleep, Gym, Social, and Dating.
 

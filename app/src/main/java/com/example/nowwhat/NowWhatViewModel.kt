@@ -41,6 +41,9 @@ class NowWhatViewModel(application: Application) : AndroidViewModel(application)
     private val noteDao = db.noteDao()
     private val notesFlow: Flow<List<Note>> = noteDao.getAll()
 
+    private val zoneChangeDAO = db.zoneChangeDao()
+    private val zoneChangesFlow: Flow<List<ZoneChange>> = zoneChangeDAO.getAll()
+
     private val settingsStore = SettingsStore(application)
 
     private val _selectedTimestamp = MutableStateFlow(defaultTimestamp())
