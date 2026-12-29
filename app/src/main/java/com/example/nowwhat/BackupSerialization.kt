@@ -9,7 +9,8 @@ data class BackupData(
     val activities: List<Activity>,
     val entries: List<HourEntry>,
     val schedule: List<ScheduleEntry>,
-    val notes: List<Note>
+    val notes: List<Note>,
+    val zoneChanges: List<ZoneChange>
 )
 fun toJson(data: BackupData): String{
     val root = JSONObject()
